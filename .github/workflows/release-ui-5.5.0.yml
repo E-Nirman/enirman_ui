@@ -1,0 +1,65 @@
+# One-time release of the reviewed v5.5.0 commit. Do not merge this branch.
+name: Publish UI 5.5.0
+on:
+  push:
+    branches: ['codex/release-enirman-ui-5.5.0']
+    paths: ['.github/workflows/release-ui-5.5.0.yml']
+permissions:
+  contents: read
+concurrency:
+  group: publish-enirman-ui
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '9176217dfe35ab8c7bd93c3595080dacb550cedf'
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Verify reviewed release source
+        run: |
+          test "$(git rev-parse HEAD)" = "9176217dfe35ab8c7bd93c3595080dacb550cedf"
+          test "$(node -p "require('./package.json').name")" = "@enirman/ui"
+          test "$(node -p "require('./package.json').version")" = "5.5.0"
+          EXISTING="$(git ls-remote origin refs/tags/v5.5.0 | cut -f1)"
+          test -z "$EXISTING" || test "$EXISTING" = "9176217dfe35ab8c7bd93c3595080dacb550cedf"
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Guards
+        run: npm run check
+      - name: Publish reviewed package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm view @enirman/ui@5.5.0 version >/dev/null 2>&1; then
+            echo "Version already published"
+          else
+            test -n "$NODE_AUTH_TOKEN"
+            npm publish --access public
+          fi
+      - name: Verify registry
+        run: test "$(npm view @enirman/ui@5.5.0 version)" = "5.5.0"
+  tag:
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: '9176217dfe35ab8c7bd93c3595080dacb550cedf'
+      - name: Record reviewed version tag
+        run: |
+          EXISTING="$(git ls-remote origin refs/tags/v5.5.0 | cut -f1)"
+          if [ -n "$EXISTING" ]; then
+            test "$EXISTING" = "9176217dfe35ab8c7bd93c3595080dacb550cedf"
+          else
+            git tag v5.5.0 "9176217dfe35ab8c7bd93c3595080dacb550cedf"
+            git push origin refs/tags/v5.5.0
+          fi
