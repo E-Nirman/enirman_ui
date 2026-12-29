@@ -7,6 +7,21 @@ change, minor = new components/variants/tokens, patch = fixes.
 
 ---
 
+## 5.5.0
+
+Add the opt-in **account and administration surface**. Apply
+`data-surface="account"` to sign-in, account-management and administrative
+pages; reuse the shared account page/auth width, gutters, section gap,
+card padding and form spacing tokens and layout classes. Existing AEC and
+Estate palettes, light/dark themes, typography, and platform density are
+unchanged. No declarations affect pages without the opt-in selector.
+
+- Add `src/surfaces/account.css` to the public theme.
+- Add scoped-token regression tests and document the reusable preset.
+- No new dependencies or changes to existing component contracts.
+
+---
+
 ## 5.4.0
 
 Phone shell pieces for Enirman Mobile (Anup's decision of 2026-11-16 on

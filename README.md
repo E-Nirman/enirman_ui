@@ -58,6 +58,14 @@ Since 5.4.0 a third axis, **platform**, switches density for phones:
 targets, spacing and the type scale; without the attribute nothing changes.
 See `docs/DESIGN_TOKENS.md` → "Platform axis".
 
+### Account and administration surface (5.5.0)
+
+Use `data-surface="account"` for authentication, identity, account settings
+and platform/admin pages in every app. The preset provides reusable page
+width, auth width, gutters, section gaps, card padding and form spacing; it
+inherits the selected brand, light/dark theme and platform density rather
+than defining another palette. See [Design Tokens](docs/DESIGN_TOKENS.md).
+
 ## Soft button materiality
 
 `<Button variant="default">` ships the **Soft** material — vertical

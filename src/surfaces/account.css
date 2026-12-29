@@ -1,0 +1,49 @@
+/* Account and administration surfaces — shared layout preset.
+ * Opt in at document or section level with data-surface="account".
+ * Does not change brand, light/dark palette, semantic tones or platform density.
+ */
+[data-surface="account"] {
+  --account-page-max-width: 80rem;
+  --account-auth-max-width: 28rem;
+  --account-page-gutter: clamp(1rem, 2.6vw, 2rem);
+  --account-section-gap: clamp(1rem, 2vw, 1.5rem);
+  --account-card-padding: clamp(1rem, 2.1vw, 1.5rem);
+  --account-form-gap: 1rem;
+}
+
+[data-surface="account"] .eui-account-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--account-page-max-width);
+  margin-inline: auto;
+  padding: var(--account-page-gutter);
+}
+
+[data-surface="account"] .eui-account-stack {
+  display: grid;
+  gap: var(--account-section-gap);
+  min-width: 0;
+}
+
+[data-surface="account"] .eui-account-auth {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: var(--account-page-gutter);
+}
+
+[data-surface="account"] .eui-account-auth-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--account-auth-max-width);
+}
+
+[data-surface="account"] .eui-account-card-padding {
+  padding: var(--account-card-padding);
+}
+
+[data-surface="account"] .eui-account-form {
+  display: grid;
+  gap: var(--account-form-gap);
+}

@@ -227,6 +227,36 @@ Brands live in `src/brands/*.css` and are selected at runtime with
 No JS rebuild is needed in the design system itself; consumers just need
 to restart their dev server.
 
+## Account and administration pages (5.5.0)
+
+Apply `data-surface="account"` on the authenticated workspace or sign-in
+page root. It is a layout preset, not a brand/theme choice; it is not
+stored in localStorage and does not change the active palette.
+
+```vue
+<template>
+  <div data-surface="account">
+    <AppShell>
+      <template #sidebar><!-- shared SidebarSection / SidebarItem --></template>
+      <main class="eui-account-page eui-account-stack">
+        <PageHeader title="Account settings" />
+        <Card class="eui-account-card-padding">
+          <form class="eui-account-form">
+            <Label for="name">Full name</Label>
+            <Input id="name" />
+            <Button type="submit">Save</Button>
+          </form>
+        </Card>
+      </main>
+    </AppShell>
+  </div>
+</template>
+```
+
+For guest sign-in/recovery, use `eui-account-auth` around a shared Card
+with `eui-account-auth-card` and `eui-account-form`. AEC is Central's
+brand; the preset composes with the Estate brand too.
+
 ## 8. Where to read next
 
 - `docs/DESIGN_TOKENS.md` — every token and what it means

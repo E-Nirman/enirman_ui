@@ -8,6 +8,32 @@ utility classes by `tailwind-preset.js`. Tokens live in two scopes:
 
 ---
 
+## Account and administration surface (5.5.0)
+
+Opt in with `data-surface="account"` on the page root (or a scoped section).
+Central uses the default AEC brand (navy 700 #16304D, blue 500 #1B73D8,
+amber 400 #E5A41C); other product account/admin surfaces may retain their
+own brand while inheriting this layout. Light/dark surfaces, status colors,
+typography, shadows and responsive platform density remain the existing
+shared tokens. The surface is not a new brand or a user preference.
+
+| Token | Value | Use |
+|---|---|---|
+| `--account-page-max-width` | 80rem | Centered account/admin content |
+| `--account-auth-max-width` | 28rem | Sign-in and recovery cards |
+| `--account-page-gutter` | clamp(1rem, 2.6vw, 2rem) | Responsive page padding |
+| `--account-section-gap` | clamp(1rem, 2vw, 1.5rem) | Vertical section spacing |
+| `--account-card-padding` | clamp(1rem, 2.1vw, 1.5rem) | Opt-in card padding |
+| `--account-form-gap` | 1rem | Form field gaps |
+
+The shared classes `eui-account-page`, `eui-account-stack`,
+`eui-account-auth`, `eui-account-auth-card`, `eui-account-card-padding`,
+and `eui-account-form` consume these tokens only within the opt-in surface.
+Use the shared AppShell, PageHeader, Card, Label, Input, Button, Dialog,
+Table and Badge primitives; do not recreate their appearance in app CSS.
+
+---
+
 ## Platform axis (5.4.0)
 
 A third axis, `data-platform="desktop" | "mobile"`, switches **density
