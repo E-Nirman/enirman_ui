@@ -25,7 +25,13 @@ concurrency:
 jobs:
   publish:
     name: Publish @enirman/ui
-    runs-on: ubuntu-24.04
+    # Runner: the repository variable CI_RUNNER picks the machine, as in the
+    # other E-Nirman repos. Only Anup sets it.
+    #   unset / any other value -> GitHub-hosted ubuntu-24.04 (default)
+    #   CI_RUNNER=sengi       -> Sengi sengi-basic-2-ubuntu-2404
+    #   CI_RUNNER=blacksmith  -> Blacksmith blacksmith-2vcpu-ubuntu-2404
+    #   CI_RUNNER=self-hosted -> Anup's runner a01-wsl-ci-runner (labels self-hosted, enirman-wsl)
+    runs-on: ${{ vars.CI_RUNNER == 'self-hosted' && fromJSON('["self-hosted","enirman-wsl"]') || vars.CI_RUNNER == 'sengi' && 'sengi-basic-2-ubuntu-2404' || vars.CI_RUNNER == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
